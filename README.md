@@ -12,6 +12,41 @@ A fork maintained by **NggKhaiz** for building smaller Windows 11 installation m
 
 Local builds use an ISO that **you** supply. The standard Microsoft workflow resolves a fresh ISO link from Microsoft at run time; the separate JSON-triggered custom mode accepts a direct link supplied by the repository owner. This repository does not include Microsoft installation files and is not affiliated with Microsoft.
 
+## Documentation website
+
+The Vietnamese documentation website in [`docs-site/`](docs-site/) uses Astro
+Starlight for navigation, accessible UI and Pagefind search. Cloudflare Nimbus
+Docs is used for selected authoring checks on every MDX page; its separate
+site theme, routing and agent endpoints are **not** installed alongside Starlight.
+The site includes profile comparisons, build guides, safety checklists and
+Flow Lab/Pico notes.
+
+```sh
+cd docs-site
+npm ci                    # Node.js >= 22.23.4; Node 24 is recommended
+npm run dev               # local development
+npm run lint:content      # Nimbus checks on all docs pages
+npm run build             # static output in docs-site/dist/
+npm run preview           # preview production build, including search
+```
+
+### GitHub Pages
+
+The intended address is <https://molik-labs.github.io/TINY11-AUTOMATION/>.
+The site is not live until Pages is enabled and a deployment succeeds. An
+administrator must set **Settings → Pages → Build and deployment → Source:
+GitHub Actions**. After this change is merged into `main`, the Pages workflow
+builds and deploys automatically; it can also be run manually on `main` via
+Actions → Deploy documentation to GitHub Pages. Pull requests only build and
+test the site; they do not deploy it. If environment protection is enabled,
+the deployment may need approval. The workflow takes the origin and base path
+from `actions/configure-pages`, so forks use their own Pages URL.
+
+For a manual build set `DOCS_SITE` to the public origin and `DOCS_BASE` to the
+repository path (e.g. `https://molik-labs.github.io` and
+`/TINY11-AUTOMATION/`). Astro telemetry is disabled in CI and the Pages workflow
+using `ASTRO_TELEMETRY_DISABLED=1`.
+
 ## Profiles
 
 | Profile | Builder | Intended use | Important behavior |
@@ -131,5 +166,6 @@ Please include the profile affected, a reproducible source ISO/build and image i
 - [Pico-style VM/Lab experiment](PICO.md) integrates NTDEV's official CD700
   recipe through a SHA-256-verified upstream builder download. Extreme removals;
   no promised ISO size or successful boot.
-- [Flow-inspired desktop concept](FLOW.md) is a browser-only visual prototype,
-  not an operating system and not an app compatibility layer.
+- [Flow Lab](FLOW.md) is an experimental Linux GTK application launcher with
+  optional Wine/Waydroid entry points; it is not an operating system or an ISO.
+  The separate `flow-preview/` remains a browser-only visual prototype.

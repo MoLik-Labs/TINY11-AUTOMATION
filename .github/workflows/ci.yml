@@ -47,6 +47,70 @@ jobs:
       - name: Validate repository configuration files
         run: python scripts/validate_repo_files.py
 
+  docs-site:
+    name: Starlight and Nimbus documentation checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - name: Install locked dependencies
+        working-directory: docs-site
+        run: npm ci --no-audit --no-fund
+      - name: Audit all documentation dependencies
+        working-directory: docs-site
+        run: npm audit --audit-level=high
+      - name: Check every MDX page with Nimbus
+        working-directory: docs-site
+        run: npm run lint:content
+      - name: Build and validate root-hosted site
+        working-directory: docs-site
+        run: |
+          npm run build
+          python3 scripts/check_links.py
+      - name: Exercise search and mobile navigation in Chrome
+        working-directory: docs-site
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          export CHROME_PATH
+          node scripts/browser_smoke.mjs
+      - name: Build and validate subpath hosting
+        working-directory: docs-site
+        env:
+          DOCS_BASE: /TINY11-AUTOMATION/
+          DOCS_SITE: https://molik-labs.github.io
+        run: |
+          npm run build
+          python3 scripts/check_links.py
+          CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          export CHROME_PATH
+          node scripts/browser_smoke.mjs
+
+  flow-linux-ui:
+    name: Flow Linux GTK smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Install GTK3 and virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-3.0 xvfb xauth
+      - name: Exercise GTK launch and search
+        run: |
+          xvfb-run -a /usr/bin/python3 flow-desktop/app.py --smoke-test
+          xvfb-run -a /usr/bin/python3 flow-desktop/smoke_check.py
+          /usr/bin/python3 flow-desktop/doctor.py --json
+
   github-actions-lint:
     name: GitHub Actions workflow lint
     runs-on: ubuntu-latest

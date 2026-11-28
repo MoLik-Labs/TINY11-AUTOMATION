@@ -1,0 +1,48 @@
+---
+title: Tài liệu Tiny11 Automation
+description: Mọi thứ bạn cần để tạo bản Windows gọn hơn một cách có kiểm soát.
+template: splash
+hero:
+  title: Gọn hơn, rõ ràng hơn.
+  tagline: Từ ISO nguồn đến bản build của riêng bạn — bắt đầu đúng cách, hiểu rõ từng lựa chọn.
+  image:
+    file: ../../assets/hero.svg
+    alt: Minh họa giao diện tài liệu Tiny11 Automation.
+  actions:
+    - text: Bắt đầu tại đây
+      link: ./bat-dau/tong-quan/
+      icon: right-arrow
+    - text: Xem trên GitHub
+      link: https://github.com/MoLik-Labs/TINY11-AUTOMATION
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="home-intro">
+  <div><span class="eyebrow">TÀI LIỆU DỰ ÁN</span><h2>Đi đúng hướng, ngay từ đầu.</h2><p>Chọn mục phù hợp với việc bạn muốn làm. Mỗi hướng dẫn đều nêu rõ giới hạn và các bước kiểm tra cần thiết.</p></div>
+  <a class="subtle-link" href="./bat-dau/chon-profile/">So sánh profile <span aria-hidden="true">↗</span></a>
+</div>
+
+<CardGrid>
+  <Card title="Lần đầu sử dụng" icon="rocket">
+    Làm quen với dự án và chọn profile phù hợp trước khi build.
+    <a class="card-link" href="./bat-dau/tong-quan/">Đi đến hướng dẫn <span aria-hidden="true">→</span></a>
+  </Card>
+  <Card title="Build bằng GitHub Actions" icon="setting">
+    Dùng nguồn Microsoft hoặc cấu hình ISO riêng, theo từng bước rõ ràng.
+    <a class="card-link" href="./build/github-actions/">Xem cách build <span aria-hidden="true">→</span></a>
+  </Card>
+  <Card title="Hiểu các profile" icon="shield">
+    Standard cho hướng máy thật; Core và Nano chỉ dành cho thử nghiệm.
+    <a class="card-link" href="./bat-dau/chon-profile/">So sánh lựa chọn <span aria-hidden="true">→</span></a>
+  </Card>
+  <Card title="Khám phá Flow Lab" icon="open-book">
+    Tìm hiểu launcher Linux, thống kê tại máy và trạng thái thử nghiệm.
+    <a class="card-link" href="./lab/flow/">Mở tài liệu Flow <span aria-hidden="true">→</span></a>
+  </Card>
+</CardGrid>
+
+<div class="home-callout"><span class="callout-icon">✳</span><div><strong>Một ghi chú quan trọng</strong><p>Các bản build là thử nghiệm. Hãy kiểm tra trong VM trước, sao lưu dữ liệu và xác minh trên phần cứng thực tế trước khi dùng hằng ngày.</p></div><a href="./build/kiem-thu/">Xem checklist <span aria-hidden="true">→</span></a></div>
+
+<div class="home-footer"><span>BUILT WITH INTENTION</span><span>Fork bởi NggKhaiz · Ghi công kelexine &amp; ntdevlabs</span></div>

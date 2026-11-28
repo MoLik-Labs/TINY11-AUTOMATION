@@ -57,3 +57,8 @@ Desktop.ini
 sitemanager.xml
 recentservers.xml
 filezilla.xml
+
+# Starlight documentation build output
+docs-site/node_modules/
+docs-site/.astro/
+docs-site/dist/

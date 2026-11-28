@@ -1,0 +1,47 @@
+/* Catppuccin Mocha by default, with Latte for the optional light theme. */
+:root {
+  --sl-color-accent-low: #312841; --sl-color-accent: #cba6f7; --sl-color-accent-high: #f5e0ff;
+  --sl-color-white: #cdd6f4; --sl-color-gray-1: #bac2de; --sl-color-gray-2: #a6adc8; --sl-color-gray-3: #7f849c;
+  --sl-color-gray-4: #585b70; --sl-color-gray-5: #313244; --sl-color-gray-6: #1e1e2e; --sl-color-black: #181825;
+  --sl-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sl-content-width: 52rem; --sl-color-bg: #1e1e2e; --sl-color-bg-nav: #181825; --sl-color-bg-sidebar: #181825;
+  --sl-color-hairline-light: #45475a; --sl-color-hairline: #313244;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e9dcfb; --sl-color-accent: #8839ef; --sl-color-accent-high: #3c1d62;
+  --sl-color-white: #4c4f69; --sl-color-gray-1: #5c5f77; --sl-color-gray-2: #6c6f85; --sl-color-gray-3: #8c8fa1;
+  --sl-color-gray-4: #acb0be; --sl-color-gray-5: #ccd0da; --sl-color-gray-6: #eff1f5; --sl-color-black: #ffffff;
+  --sl-color-bg: #eff1f5; --sl-color-bg-nav: #e6e9ef; --sl-color-bg-sidebar: #e6e9ef;
+  --sl-color-hairline-light: #bcc0cc; --sl-color-hairline: #ccd0da;
+}
+.site-title { font-size: .86rem; font-weight: 800; letter-spacing: .075em; }
+.site-title img { width: 2rem; height: 2rem; }
+header.header { border-bottom: 1px solid var(--sl-color-hairline); }
+.sidebar-content { font-size: .875rem; }
+.sidebar-content a[aria-current='page'] { border-radius: .5rem; font-weight: 700; }
+.hero { gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 5vw, 4rem); }
+.hero h1 { letter-spacing: -.065em; line-height: 1.06; max-width: 10em; }
+.hero .tagline { color: var(--sl-color-gray-2); max-width: 32rem; line-height: 1.7; font-size: 1.02rem; }
+.hero img { max-width: 33rem; filter: drop-shadow(0 1rem 2.5rem #11111b35); }
+.hero .action { border-radius: .65rem; font-size: .875rem; font-weight: 700; }
+.home-intro { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; margin: 1.5rem 0 1.6rem; }
+.home-intro h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.045em; margin: .5rem 0; }
+.home-intro p { max-width: 36rem; color: var(--sl-color-gray-2); font-size: .9rem; line-height: 1.7; margin: 0; }
+.eyebrow { color: var(--sl-color-accent); font-size: .65rem; font-weight: 800; letter-spacing: .15em; }
+.subtle-link { color: var(--sl-color-accent); text-decoration: none; white-space: nowrap; font-size: .8rem; font-weight: 700; }
+.card-grid { gap: 1rem; }
+.card { border-radius: .9rem; background: var(--sl-color-bg-nav); border: 1px solid var(--sl-color-hairline); padding: 1.5rem; }
+.card .title { letter-spacing: -.025em; }
+.card .body { color: var(--sl-color-gray-2); font-size: .86rem; line-height: 1.7; }
+.card-link { display: block; margin-top: 1.15rem; color: var(--sl-color-accent); font-weight: 700; font-size: .78rem; text-decoration: none; }
+.card-link:hover, .subtle-link:hover { text-decoration: underline; }
+.home-callout { margin: 2.5rem 0 1rem; display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.5rem; border: 1px solid var(--sl-color-hairline); border-radius: .9rem; background: var(--sl-color-accent-low); }
+.callout-icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .7rem; background: var(--sl-color-accent); color: var(--sl-color-bg); font-size: 1.35rem; }
+.home-callout strong { font-size: .9rem; }
+.home-callout p { margin: .3rem 0 0; color: var(--sl-color-gray-1); font-size: .78rem; line-height: 1.6; }
+.home-callout a { margin-left: auto; white-space: nowrap; color: var(--sl-color-accent); font-size: .78rem; font-weight: 700; text-decoration: none; }
+.home-footer { border-top: 1px solid var(--sl-color-hairline); display: flex; justify-content: space-between; gap: 1rem; padding: 1.75rem 0 .5rem; margin-top: 3rem; font-size: .7rem; color: var(--sl-color-gray-3); }
+.home-footer span:first-child { letter-spacing: .12em; font-weight: 800; }
+.sl-markdown-content h2 { letter-spacing: -.035em; }
+.sl-markdown-content a:not(.card-link):hover { text-decoration-thickness: 2px; }
+@media (max-width: 50rem) { .hero { gap: 1rem; } .hero img { max-width: 23rem; } .home-intro { align-items: start; flex-direction: column; } .home-callout { align-items: start; flex-wrap: wrap; } .home-callout a { margin-left: 3.5rem; } .home-footer { flex-direction: column; } }
