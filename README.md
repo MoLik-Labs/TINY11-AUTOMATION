@@ -12,6 +12,26 @@ A fork maintained by **NggKhaiz** for building smaller Windows 11 installation m
 
 Local builds use an ISO that **you** supply. The standard Microsoft workflow resolves a fresh ISO link from Microsoft at run time; the separate JSON-triggered custom mode accepts a direct link supplied by the repository owner. This repository does not include Microsoft installation files and is not affiliated with Microsoft.
 
+## Documentation website
+
+The Vietnamese documentation website is built with Astro Starlight in
+[`docs-site/`](docs-site/). It includes profile comparisons, build guides,
+safety checklists, Flow Lab/Pico notes, and local search. It is not deployed by
+this repository automatically.
+
+```sh
+cd docs-site
+npm ci                    # Node.js >= 22.23.4; Node 24 is recommended
+npm run dev               # local development
+npm run build             # static output in docs-site/dist/
+npm run preview           # preview production build, including search
+```
+
+For hosting under a subpath, set `DOCS_BASE=/repository-name/` when building.
+Set `DOCS_SITE` to the actual public origin if publishing and a canonical sitemap
+is required; no public origin is assumed. Astro telemetry can be disabled using
+`ASTRO_TELEMETRY_DISABLED=1` (already disabled in CI).
+
 ## Profiles
 
 | Profile | Builder | Intended use | Important behavior |

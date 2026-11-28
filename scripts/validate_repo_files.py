@@ -15,6 +15,8 @@ from jsonschema import Draft7Validator, exceptions as jsonschema_exceptions
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED_PARTS = {
     ".git",
+    ".astro",
+    ".cache",
     ".venv",
     "node_modules",
     "__pycache__",
