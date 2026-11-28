@@ -48,7 +48,7 @@ jobs:
         run: python scripts/validate_repo_files.py
 
   docs-site:
-    name: Starlight documentation build
+    name: Starlight and Nimbus documentation checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -65,9 +65,12 @@ jobs:
       - name: Install locked dependencies
         working-directory: docs-site
         run: npm ci --no-audit --no-fund
-      - name: Audit production dependencies
+      - name: Audit all documentation dependencies
         working-directory: docs-site
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --audit-level=high
+      - name: Check every MDX page with Nimbus
+        working-directory: docs-site
+        run: npm run lint:content
       - name: Build and validate root-hosted site
         working-directory: docs-site
         run: |
@@ -82,7 +85,8 @@ jobs:
       - name: Build and validate subpath hosting
         working-directory: docs-site
         env:
-          DOCS_BASE: /tiny11-test/
+          DOCS_BASE: /TINY11-AUTOMATION/
+          DOCS_SITE: https://molik-labs.github.io
         run: |
           npm run build
           python3 scripts/check_links.py

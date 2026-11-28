@@ -14,23 +14,38 @@ Local builds use an ISO that **you** supply. The standard Microsoft workflow res
 
 ## Documentation website
 
-The Vietnamese documentation website is built with Astro Starlight in
-[`docs-site/`](docs-site/). It includes profile comparisons, build guides,
-safety checklists, Flow Lab/Pico notes, and local search. It is not deployed by
-this repository automatically.
+The Vietnamese documentation website in [`docs-site/`](docs-site/) uses Astro
+Starlight for navigation, accessible UI and Pagefind search. Cloudflare Nimbus
+Docs is used for selected authoring checks on every MDX page; its separate
+site theme, routing and agent endpoints are **not** installed alongside Starlight.
+The site includes profile comparisons, build guides, safety checklists and
+Flow Lab/Pico notes.
 
 ```sh
 cd docs-site
 npm ci                    # Node.js >= 22.23.4; Node 24 is recommended
 npm run dev               # local development
+npm run lint:content      # Nimbus checks on all docs pages
 npm run build             # static output in docs-site/dist/
 npm run preview           # preview production build, including search
 ```
 
-For hosting under a subpath, set `DOCS_BASE=/repository-name/` when building.
-Set `DOCS_SITE` to the actual public origin if publishing and a canonical sitemap
-is required; no public origin is assumed. Astro telemetry can be disabled using
-`ASTRO_TELEMETRY_DISABLED=1` (already disabled in CI).
+### GitHub Pages
+
+The intended address is <https://molik-labs.github.io/TINY11-AUTOMATION/>.
+The site is not live until Pages is enabled and a deployment succeeds. An
+administrator must set **Settings → Pages → Build and deployment → Source:
+GitHub Actions**. After this change is merged into `main`, the Pages workflow
+builds and deploys automatically; it can also be run manually on `main` via
+Actions → Deploy documentation to GitHub Pages. Pull requests only build and
+test the site; they do not deploy it. If environment protection is enabled,
+the deployment may need approval. The workflow takes the origin and base path
+from `actions/configure-pages`, so forks use their own Pages URL.
+
+For a manual build set `DOCS_SITE` to the public origin and `DOCS_BASE` to the
+repository path (e.g. `https://molik-labs.github.io` and
+`/TINY11-AUTOMATION/`). Astro telemetry is disabled in CI and the Pages workflow
+using `ASTRO_TELEMETRY_DISABLED=1`.
 
 ## Profiles
 
